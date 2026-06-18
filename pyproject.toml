@@ -1,0 +1,35 @@
+[project]
+name = "eidetic"
+version = "0.1.0"
+authors = [{ name = "Emanuele Tonello" }]
+description = "Centralize LLM traffic through Bifrost gateway into Postgres"
+classifiers = [
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "typer>=0.15",
+    "httpx>=0.28",
+    "pyyaml>=6",
+]
+
+[project.urls]
+Repository = "https://github.com/emanueletonello/eidetic"
+
+[project.scripts]
+eidetic = "eidetic.cli:app"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+packages = ["eidetic", "eidetic.adapters"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11",
+    "pytest>=8",
+    "pytest-httpx>=0.35",
+    "pytest-recording>=0.13",
+]
