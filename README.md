@@ -65,13 +65,14 @@ eidetic status
 
 All `bootstrap` options can be set via `EIDETIC_*` environment variables (see `.env.example`):
 
-| Variable | Default |
-|----------|---------|
+| Variable              | Default                 |
+| --------------------- | ----------------------- |
 | `EIDETIC_BIFROST_URL` | `http://localhost:8090` |
-| `EIDETIC_PG_HOST` | `localhost` |
-| `EIDETIC_PG_PORT` | `5432` |
-| `EIDETIC_PG_USER` | `postgres` |
-| `EIDETIC_PG_DB` | `bifrost` |
+| `EIDETIC_PG_HOST`     | `localhost`             |
+| `EIDETIC_PG_PORT`     | `5432`                  |
+| `EIDETIC_PG_USER`     | `postgres`              |
+| `EIDETIC_PG_DB`       | `bifrost`               |
+| `EIDETIC_PG_SSL_MODE` | `disable`               |
 
 ## Architecture
 

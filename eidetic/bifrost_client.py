@@ -87,7 +87,7 @@ class BifrostClient:
             return None
 
     def set_logs_store_postgres(
-        self, host: str, port: int, user: str, password: str, db_name: str, ssl_root_cert: str , ssl_mode: str = "disable"
+        self, host: str, port: int, user: str, password: str, db_name: str, ssl_mode: str = "disable"
     ) -> None:
         import sqlite3
 
@@ -102,7 +102,6 @@ class BifrostClient:
                 "password": password,
                 "db_name": db_name,
                 "ssl_mode": ssl_mode,
-                "sslrootcert": ssl_root_cert
             },
         }
         conn = sqlite3.connect(self._logs_store_sqlite_path)

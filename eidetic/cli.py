@@ -46,10 +46,7 @@ def bootstrap(
         _env("PG_DB", "bifrost"), "--pg-db", help="Postgres database name", show_default=False
     ),
     pg_ssl_mode: str = typer.Option(
-        _env("PG_SSL_MODE", "verify-full"), "--pg-ssl-mode", help="Postgres SSL mode", show_default=False
-    ),
-    pg_ssl_cert: str = typer.Option(
-        _env("PG_SSL_CERT", ""), "--pg-ssl-cert", help="Postgres SSL certificate path", show_default=False
+        _env("PG_SSL_MODE", "disable"), "--pg-ssl-mode", help="Postgres SSL mode: disable, require, verify-ca, verify-full", show_default=False
     ),
     openrouter_key: str = typer.Option(
         _env("OPENROUTER_KEY", ""), "--or-key", help="OpenRouter API key (only if provider not yet registered)"
@@ -74,7 +71,7 @@ def bootstrap(
     if current_logs and current_logs.get("type") == "postgres":
         typer.echo("  logs_store already set to Postgres — skipping.")
     else:
-        bf.set_logs_store_postgres(pg_host, pg_port, pg_user, pg_password, pg_db, pg_ssl_cert, pg_ssl_mode)
+        bf.set_logs_store_postgres(pg_host, pg_port, pg_user, pg_password, pg_db, pg_ssl_mode)
         container = _detect_bifrost_container()
         if container:
             typer.echo(f"  Updated config.db. Restart Bifrost: docker restart {container}")
