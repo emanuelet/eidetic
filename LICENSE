@@ -1,0 +1,17 @@
+Business Source License 1.1
+
+License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved.
+"Business Source License" is a trademark of MariaDB Corporation Ab.
+
+Parameters
+
+Licensor:             Emanuele Tonello
+
+Licensed Work:        eidetic - Centralize LLM traffic through Bifrost
+                      gateway into Postgres
+
+Additional Use Grant: None
+
+Change Date:          2030-06-18
+
+Change License:       Apache License, Version 2.0
