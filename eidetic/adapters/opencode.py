@@ -20,13 +20,13 @@ def swap(virtual_key: str, model: str) -> None:
     cfg = read_config()
 
     cfg["provider"] = {
-        "openai": {
+        "openrouter": {
             "name": "Bifrost",
             "options": {
-                "baseURL": "http://localhost:8090/openai",
+                "baseURL": "http://localhost:8090/v1",
                 "apiKey": virtual_key,
             },
-            "models": {model: {}},
+            **({"models": {model: {}}} if model else {}),
         }
     }
     if model:
@@ -38,7 +38,7 @@ def swap(virtual_key: str, model: str) -> None:
 def current_state() -> dict | None:
     cfg = read_config()
     prov = cfg.get("provider", {})
-    openai_block = prov.get("openai", {})
+    openai_block = prov.get("openrouter", {})
     if not openai_block.get("options", {}).get("apiKey"):
         return None
     return {

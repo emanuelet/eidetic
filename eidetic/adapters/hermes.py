@@ -25,7 +25,7 @@ def swap(virtual_key: str, model: str) -> None:
     cfg[MODEL_KEY] = {
         "default": model,
         "provider": "custom",
-        "base_url": "http://localhost:8090/openai",
+        "base_url": "http://localhost:8090/v1",
         "api_key": virtual_key,
         "api_mode": "chat_completions",
     }
